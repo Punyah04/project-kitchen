@@ -1,0 +1,95 @@
+[
+ {
+  "name": "ไข่เจียว",
+  "ingredients": [
+   {
+    "name": "ไข่",
+    "quantity": 2,
+    "unit": "ฟอง"
+   },
+   {
+    "name": "น้ำมัน",
+    "quantity": 10,
+    "unit": "ml"
+   }
+  ],
+  "kcal": 300
+ },
+ {
+  "name": "ข้าวผัด",
+  "ingredients": [
+   {
+    "name": "ข้าว",
+    "quantity": 1,
+    "unit": "ถ้วย"
+   },
+   {
+    "name": "ไข่",
+    "quantity": 1,
+    "unit": "ฟอง"
+   },
+   {
+    "name": "น้ำมัน",
+    "quantity": 10,
+    "unit": "ml"
+   }
+  ],
+  "kcal": 450
+ },
+ {
+  "name": "แกงส้ม (Southern Thai Sour Curry)",
+  "ingredients": [
+   {
+    "name": "เนื้อปลา (ปลากะพง, ปลาช่อน หรือปลาอื่นๆ)",
+    "quantity": 300,
+    "unit": "กรัม"
+   },
+   {
+    "name": "ผักกาดขาว",
+    "quantity": 1,
+    "unit": "หัวเล็ก"
+   },
+   {
+    "name": "ถั่วฝักยาว",
+    "quantity": 100,
+    "unit": "กรัม"
+   },
+   {
+    "name": "มะเขือเปราะ",
+    "quantity": 5,
+    "unit": "ลูก"
+   },
+   {
+    "name": "น้ำพริกแกงส้มใต้",
+    "quantity": 80,
+    "unit": "กรัม"
+   },
+   {
+    "name": "น้ำมะขามเปียก",
+    "quantity": 4,
+    "unit": "ช้อนโต๊ะ"
+   },
+   {
+    "name": "น้ำตาลปี๊บ",
+    "quantity": 1,
+    "unit": "ช้อนโต๊ะ"
+   },
+   {
+    "name": "น้ำปลา",
+    "quantity": 2,
+    "unit": "ช้อนโต๊ะ"
+   },
+   {
+    "name": "เกลือ",
+    "quantity": 0.5,
+    "unit": "ช้อนชา"
+   },
+   {
+    "name": "น้ำเปล่า",
+    "quantity": 500,
+    "unit": "มิลลิลิตร"
+   }
+  ],
+  "kcal": 600
+ }
+]

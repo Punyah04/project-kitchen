@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Reset Sent{% endblock %}
+{% block content %}
+<h2>เราได้ส่งลิงก์รีเซ็ตให้คุณแล้ว</h2>
+{% if reset_url %}
+  <div class="hint">โหมด dev: คลิกรีเซ็ตได้ที่ <a href="{{ reset_url }}">{{ reset_url }}</a></div>
+{% else %}
+  <p>กรุณาตรวจสอบอีเมลของคุณ</p>
+{% endif %}
+<p><a class="btn-outline" href="/login">กลับหน้า Login</a></p>
+{% endblock %}

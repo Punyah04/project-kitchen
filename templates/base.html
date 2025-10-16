@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}SmartKitchen{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <button class="hamburger" id="menu-btn" aria-label="เมนูนำทาง" tabindex="0">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">🍳 SmartKitchen</div>
+    {% if not session.get('user_id') %}
+    <div class="links nav-links">
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    </div>
+    {% endif %}
+  </nav>
+  <div class="side-menu nav-links" id="side-menu">
+    <button class="close-btn" id="close-menu" aria-label="ปิดเมนู">×</button>
+    {% if session.get('user_id') %}
+      <a href="/chat">Chat</a>
+      <a href="/storage">Storage</a>
+      <a href="/account">Account</a>
+      <a href="/logout">Logout</a>
+    {% else %}
+      <a href="/login">Login</a>
+      <a href="/register">Register</a>
+    {% endif %}
+  </div>
+  <main class="container" style="max-width:96vw;width:96vw;padding-left:18px;padding-right:18px;">
+    {% block content %}{% endblock %}
+  </main>
+  <script>
+    // เปิด/ปิดเมนูด้วยปุ่ม 3 ขีด และปุ่มปิด
+    document.getElementById('menu-btn').onclick = function() {
+      document.body.classList.toggle('show-menu');
+    };
+    document.getElementById('close-menu').onclick = function() {
+      document.body.classList.remove('show-menu');
+    };
+    // ปิดเมนูเมื่อคลิกข้างนอก
+    document.addEventListener('click', function(e) {
+      if (document.body.classList.contains('show-menu')) {
+        if (!e.target.closest('.side-menu') && !e.target.closest('.hamburger')) {
+          document.body.classList.remove('show-menu');
+        }
+      }
+    });
+    // ปิดเมนูด้วยปุ่ม Esc
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.body.classList.remove('show-menu');
+      }
+    });
+  </script>
+</body>
+</html>

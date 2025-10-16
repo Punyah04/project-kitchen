@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}แนะนำเมนูจากของที่มี{% endblock %}
+{% block content %}
+<h2>เมนูที่คุณสามารถทำได้</h2>
+{% if recipes %}
+    <ul style="list-style:none;padding:0;">
+        {% for r in recipes %}
+            <li class="card" style="margin-bottom:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <strong style="font-size:1.1em;">{{ r.name }}</strong>
+                        <span style="color:#b0b8c9;"> – {{ r.portions }} จาน ({{ r.kcal }} kcal/จาน)</span>
+                    </div>
+                    <form action="/select-meal/{{ r.name }}" method="post" style="margin:0;">
+                        <input type="hidden" name="portions" value="{{ r.portions }}">
+                        <button class="btn" type="submit">เลือกเมนูนี้</button>
+                    </form>
+                </div>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <div class="alert">คุณยังไม่มีวัตถุดิบเพียงพอสำหรับทำเมนูใดเลย</div>
+{% endif %}
+<a class="btn-outline" href="/home">← กลับหน้าหลัก</a>
+{% endblock %}

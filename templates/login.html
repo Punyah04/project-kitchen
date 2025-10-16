@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>เข้าสู่ระบบ</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">SmartKitchen</div>
+    
+  </nav>
+
+  <div class="container">
+    <h2 style="padding-top: 10px;">เข้าสู่ระบบ</h2>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="card">
+      <label>Username
+        <input name="username" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <button class="btn">เข้าสู่ระบบ</button>
+      <div class="nav-auth">
+        <button type="button" class="btn-outline" onclick="history.back()">ย้อนกลับ</button>
+        <button type="button" class="btn-outline" onclick="history.forward()">ถัดไป</button>
+      </div>
+    </form>
+    <p>ยังไม่มีบัญชี? <a href="/register">สมัครสมาชิก</a></p>
+  </div>
+</body>
+</html>

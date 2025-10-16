@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Admin View{% endblock %}
+{% block content %}
+<h2>ข้อมูลวัตถุดิบ</h2>
+<div class="card" style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+        <thead>
+            <tr style="background:#23262f;color:#b0b8c9;">
+                <th style="padding:8px 6px;">ID</th>
+                <th style="padding:8px 6px;">User ID</th>
+                <th style="padding:8px 6px;">Name</th>
+                <th style="padding:8px 6px;">Quantity</th>
+                <th style="padding:8px 6px;">Unit</th>
+                <th style="padding:8px 6px;">Expire Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ingredient in ingredients %}
+            <tr style="border-top:1px solid #353a45;">
+                <td style="padding:7px 6px;">{{ ingredient[0] }}</td>
+                <td style="padding:7px 6px;">{{ ingredient[1] }}</td>
+                <td style="padding:7px 6px;">{{ ingredient[2] }}</td>
+                <td style="padding:7px 6px;">{{ ingredient[3] }}</td>
+                <td style="padding:7px 6px;">{{ ingredient[4] }}</td>
+                <td style="padding:7px 6px;">{{ ingredient[5] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

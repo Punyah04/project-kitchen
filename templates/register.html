@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>สมัครสมาชิก</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand">SmartKitchen</div>
+    <div>
+      <a href="/chat">Chat</a>
+      <a href="/account">Account</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2>สมัครสมาชิก</h2>
+    {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+    <form method="post" class="card">
+      <label>Username
+        <input name="username" required>
+      </label>
+      <label>Password
+        <input type="password" name="password" required>
+      </label>
+      <label>Email (ถ้ามี)
+        <input type="email" name="email">
+      </label>
+      <button class="btn">Register</button>
+      <div class="nav-auth">
+        <button type="button" class="btn-outline" onclick="history.back()">ย้อนกลับ</button>
+        <button type="button" class="btn-outline" onclick="history.forward()">ถัดไป</button>
+      </div>
+    </form>
+    <p>มีบัญชีแล้ว? <a href="/login">เข้าสู่ระบบ</a></p>
+  </div>
+</body>
+</html>

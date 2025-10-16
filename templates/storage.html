@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}ตู้เย็นของฉัน (Storage){% endblock %}
+{% block content %}
+<style>
+/* เน้นหัวข้อหลัก */
+h2.storage-title {
+  font-size: 2.1rem;
+  color: #2b8ca3;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px #b7eaf7, 0 1px 0 #eaf7fa;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #eaf7fa 60%, #b7eaf7 100%);
+  border-radius: 12px;
+  padding: 10px 24px 10px 18px;
+  display: inline-block;
+  border: 2.5px solid #5bc6e7;
+}
+
+.card.storage-highlight {
+  background: #eaf7fa !important;
+  border: 2.5px solid #5bc6e7 !important;
+  box-shadow: 0 4px 18px 0 rgba(91,198,231,0.13);
+}
+.card.storage-highlight h3 {
+  color: #2b8ca3 !important;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #eaf7fa 60%, #b7eaf7 100%);
+  border-radius: 8px;
+  padding: 6px 18px 6px 10px;
+  border-left: 6px solid #5bc6e7;
+  margin-bottom: 10px;
+}
+.divider {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5bc6e7 60%, #f7c873 100%);
+  border-radius: 2px;
+  margin: 18px 0 18px 0;
+  opacity: 0.7;
+}
+</style>
+
+<h2 class="storage-title">🧊 ตู้เย็นของฉัน (Storage)</h2>
+<div class="divider"></div>
+<div class="card storage-highlight">
+  <form id="storage-form" style="display:flex;gap:10px;flex-wrap:wrap;">
+    <input name="name" placeholder="ชื่อวัตถุดิบ" required>
+    <input name="qty" type="number" min="1" placeholder="จำนวน" style="max-width:80px;">
+    <select name="unit" id="unit-select" style="max-width:90px;">
+      <option value="ml">ml</option>
+      <option value="kg">kg</option>
+      <option value="ขีด">ขีด</option>
+      <option value="ฟอง">ฟอง</option>
+      <option value="ถ้วย">ถ้วย</option>
+      <option value="ช้อนโต๊ะ">ช้อนโต๊ะ</option>
+      <option value="ช้อนชา">ช้อนชา</option>
+      <option value="กรัม">กรัม</option>
+      <option value="other">อื่นๆ</option>
+    </select>
+    <input name="unit_custom" id="unit-custom" placeholder="ระบุหน่วยเอง" style="max-width:90px; display:none;">
+    <button class="btn" type="submit">เพิ่ม</button>
+  </form>
+</div>
+<div class="card storage-highlight">
+  <h3>รายการวัตถุดิบในตู้เย็น</h3>
+  <div id="storage-list">
+    {% if storage_items %}
+      <ul style="padding-left:18px;">
+        {% for item in storage_items %}
+          <li>
+            {{ item.name }} <span style="color:#5b7fa3;">{{ item.qty }} {{ item.unit }}</span>
+            <button class="btn-del" data-name="{{ item.name }}" data-unit="{{ item.unit }}" style="margin-left:8px; color:#fff; background:#d9534f; border:none; border-radius:3px; padding:2px 8px; cursor:pointer;">ลบ</button>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="hint">ยังไม่มีวัตถุดิบในตู้เย็น</div>
+    {% endif %}
+  </div>
+</div>
+<script>
+// แสดง input หน่วยเองถ้าเลือก 'อื่นๆ'
+document.getElementById('unit-select').addEventListener('change', function() {
+  const custom = document.getElementById('unit-custom');
+  if (this.value === 'other') {
+    custom.style.display = '';
+    custom.required = true;
+  } else {
+    custom.style.display = 'none';
+    custom.required = false;
+    custom.value = '';
+  }
+});
+
+document.getElementById('storage-form').onsubmit = async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  // ถ้าเลือก 'อื่นๆ' ให้ใช้ค่าจาก input unit_custom
+  const unitSelect = form.querySelector('[name="unit"]');
+  const unitCustom = form.querySelector('[name="unit_custom"]');
+  if (unitSelect.value === 'other' && unitCustom.value.trim()) {
+    // เปลี่ยน value ของ select เป็นค่าที่กรอกเอง
+    const fakeOption = document.createElement('option');
+    fakeOption.value = unitCustom.value.trim();
+    fakeOption.text = unitCustom.value.trim();
+    fakeOption.selected = true;
+    unitSelect.appendChild(fakeOption);
+  }
+  const fd = new FormData(form);
+  const res = await fetch('/add-storage', {method:'POST', body:fd});
+  if (res.ok) {
+    const data = await res.json();
+    let html = '';
+    if (data.items && data.items.length) {
+      html += '<ul style="padding-left:18px;">';
+      for (const item of data.items) {
+        html += `<li>${item.name} <span style=\"color:#5b7fa3;\">${item.qty} ${item.unit}</span></li>`;
+      }
+      html += '</ul>';
+    } else {
+      html = '<div class="hint">ยังไม่มีวัตถุดิบในตู้เย็น</div>';
+    }
+    document.getElementById('storage-list').innerHTML = html;
+    form.reset();
+    // ลบ option ที่เพิ่มเองออกหลังรีเซ็ต
+    const customOpts = Array.from(unitSelect.options).filter(opt => opt.value !== 'other' && opt.defaultSelected === false);
+    for (const opt of customOpts) unitSelect.removeChild(opt);
+    unitSelect.value = 'ml';
+    unitCustom.style.display = 'none';
+    unitCustom.value = '';
+  }
+}
+</script>
+<script>
+// ปุ่มลบวัตถุดิบแบบ AJAX
+document.getElementById('storage-list').onclick = async function(e) {
+  if (e.target.classList.contains('btn-del')) {
+    const name = e.target.getAttribute('data-name');
+    const unit = e.target.getAttribute('data-unit');
+    if (!confirm(`ลบ ${name} (${unit}) ออกจากตู้เย็น?`)) return;
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('unit', unit);
+    const res = await fetch('/delete-storage', {method:'POST', body:fd});
+    if (res.ok) {
+      const data = await res.json();
+      let html = '';
+      if (data.items && data.items.length) {
+        html += '<ul style="padding-left:18px;">';
+        for (const item of data.items) {
+          html += `<li>${item.name} <span style=\"color:#5b7fa3;\">${item.qty} ${item.unit}</span> <button class=\"btn-del\" data-name=\"${item.name}\" data-unit=\"${item.unit}\" style=\"margin-left:8px; color:#fff; background:#d9534f; border:none; border-radius:3px; padding:2px 8px; cursor:pointer;\">ลบ</button></li>`;
+        }
+        html += '</ul>';
+      } else {
+        html = '<div class="hint">ยังไม่มีวัตถุดิบในตู้เย็น</div>';
+      }
+      document.getElementById('storage-list').innerHTML = html;
+    }
+  }
+}
+</script>
+</div>
+{% endblock %}

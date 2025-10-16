@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP{% endblock %}
+{% block content %}
+<h2>ยืนยันตัวตน</h2>
+<p>เราได้ส่งโค้ด 6 หลักให้คุณแล้ว (โหมด dev จะแสดงด้านล่าง)</p>
+{% if dev_otp %}<div class="hint">OTP (dev): <b>{{ dev_otp }}</b></div>{% endif %}
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+<form method="post" class="form">
+  <label>กรอก OTP<input name="code" required></label>
+  <button class="btn" type="submit">ยืนยัน</button>
+</form>
+<form method="post" action="/resend-otp" style="margin-top:10px">
+  <button class="btn-outline" type="submit">ขอ OTP ใหม่</button>
+</form>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}เมนูที่บันทึกไว้{% endblock %}
+{% block content %}
+  <div style="display:flex; align-items:center; gap:12px;">
+    <a href="/chat" class="btn-outline">← กลับไปแชท</a>
+    <h2 style="margin:0;">📘 เมนูที่บันทึกไว้</h2>
+  </div>
+
+  {% if recipes and recipes|length > 0 %}
+    {% for r in recipes %}
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div>
+            <div style="font-weight:700; font-size:1.15rem; color:#3a5d7c;">{{ r.name }}</div>
+            {% if r.kcal %}<div class="muted" style="opacity:.8;">~ {{ r.kcal }} kcal</div>{% endif %}
+          </div>
+          <form onsubmit="return useRecipe(event, '{{ r.name|e }}')">
+            <button type="submit" class="btn">🍳 ใช้เมนูนี้</button>
+          </form>
+        </div>
+        <div>
+          <div><b>วัตถุดิบ:</b></div>
+          <ul style="margin: 6px 0 0 18px;">
+            {% for i in r.ingredients %}
+              <li>{{ i.name }} {{ i.quantity }} {{ i.unit }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="alert">ยังไม่มีเมนูบันทึกไว้ — กลับไปที่ <a href="/chat">แชท</a> แล้วพิมพ์ <code>save:&lt;ชื่อเมนู&gt;</code> เพื่อบันทึก</div>
+  {% endif %}
+
+  <div class="hint">ทิป: จากหน้าแชท คุณสามารถพิมพ์ <code>confirm:&lt;ชื่อเมนู&gt;</code> เพื่อให้บอทตัดวัตถุดิบอัตโนมัติ</div>
+
+  <script>
+    async function useRecipe(ev, name) {
+      ev.preventDefault();
+      const fd = new FormData();
+      fd.append("name", name);
+      const res = await fetch("/recipes/use", { method: "POST", body: fd });
+      if (res.ok) {
+        // พาไปหน้าแชท เพื่อให้พิมพ์ confirm:<ชื่อเมนู> ต่อได้เลย
+        location.href = "/chat";
+      } else {
+        alert("ไม่สามารถเลือกเมนูนี้ได้");
+      }
+      return false;
+    }
+  </script>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}My Account{% endblock %}
+{% block content %}
+<style>
+/* เน้นหัวข้อหลัก */
+h2.account-title {
+  font-size: 2.1rem;
+  color: #5b7fa3;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 12px #b7c6d9, 0 1px 0 #eaf1fa;
+  margin-bottom: 18px;
+  background: linear-gradient(90deg, #eaf1fa 60%, #b7c6d9 100%);
+  border-radius: 12px;
+  padding: 10px 24px 10px 18px;
+  display: inline-block;
+  border: 2.5px solid #5b7fa3;
+}
+
+.card.account-highlight {
+  background: #f7fafd !important;
+  border: 2.5px solid #5b7fa3 !important;
+  box-shadow: 0 4px 18px 0 rgba(91,198,231,0.10);
+}
+.card.account-highlight h3 {
+  color: #5b7fa3 !important;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  background: linear-gradient(90deg, #eaf1fa 60%, #b7c6d9 100%);
+  border-radius: 8px;
+  padding: 6px 18px 6px 10px;
+  border-left: 6px solid #5b7fa3;
+  margin-bottom: 10px;
+}
+.divider {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5b7fa3 60%, #f7c873 100%);
+  border-radius: 2px;
+  margin: 18px 0 18px 0;
+  opacity: 0.7;
+}
+</style>
+
+<h2 class="account-title">บัญชีของฉัน</h2>
+<div class="divider"></div>
+<div class="card account-highlight">
+  <p><b>Username:</b> {{ profile.username }}</p>
+  <p><b>Email:</b> {{ profile.email or "-" }}</p>
+  <p><b>ยืนยันแล้ว:</b> {{ "ใช่ ✅" if profile.is_verified else "ยัง ❌" }}</p>
+</div>
+<h3>คำนวณพลังงานที่ใช้ต่อวัน</h3>
+<div class="card account-highlight">
+  <form method="post" class="grid-2">
+    <label>ส่วนสูง (cm)
+      <input type="number" step="0.1" name="height_cm" value="{{ profile.height_cm or '' }}">
+    </label>
+    <label>น้ำหนัก (kg)
+      <input type="number" step="0.1" name="weight_kg" value="{{ profile.weight_kg or '' }}">
+    </label>
+    <label>อายุ (ปี)
+      <input type="number" name="age" value="{{ profile.age or '' }}">
+    </label>
+    <label>เพศ
+      <select name="sex">
+        <option value="" {{ '' if profile.sex else 'selected' }}>-</option>
+        <option value="male" {{ 'selected' if profile.sex=='male' else '' }}>ชาย</option>
+        <option value="female" {{ 'selected' if profile.sex=='female' else '' }}>หญิง</option>
+      </select>
+    </label>
+    <label>กิจกรรม
+      {% set act = profile.activity_level or 'sedentary' %}
+      <select name="activity_level">
+        <option value="sedentary" {{ 'selected' if act=='sedentary' else '' }}>นั่งทำงาน</option>
+        <option value="light"      {{ 'selected' if act=='light'      else '' }}>เบา</option>
+        <option value="moderate"   {{ 'selected' if act=='moderate'   else '' }}>ปานกลาง</option>
+        <option value="active"     {{ 'selected' if act=='active'     else '' }}>หนัก</option>
+        <option value="very"       {{ 'selected' if act=='very'       else '' }}>หนักมาก</option>
+      </select>
+    </label>
+    <div class="grid-full">
+      <button class="btn" type="submit">บันทึก</button>
+      <a class="btn-outline" href="/chat">กลับไป Chat</a>
+    </div>
+  </form>
+</div>
+<div class="card account-highlight">
+  <div class="result">
+    <p><b>BMR:</b> {{ bmr|round(0) if bmr else '-' }} kcal/วัน</p>
+    <p><b>TDEE โดยประมาณ:</b> {{ daily if daily else '-' }} kcal/วัน</p>
+    <small>สูตร Mifflin–St Jeor + ตัวคูณกิจกรรม</small>
+  </div>
+</div>
+{% endblock %}
